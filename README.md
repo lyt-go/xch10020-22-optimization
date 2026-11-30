@@ -46,6 +46,34 @@ npm run dev
 前端默认监听 `http://127.0.0.1:5173/`，dev server 不会自动打开浏览器，
 需要自己访问。`/api` 由 vite 代理到后端 `http://127.0.0.1:8000`。
 
+### 测试
+
+```bash
+cd backend
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+## 岩样移交（实验室接样）
+
+除 18 个通用业务模块外，`/handover` 页面专门处理“岩样从现场移交到试验室”：
+`backend/app/services/handover.py` + `backend/app/routers/handover.py`，
+前端为 `frontend/src/views/HandoverView.vue`。
+
+一件实物是一个 `delivery_id`，由 **来源孔 + 岩样编号** 确定，而不是袋号：
+
+- `BH-23 / R-55` 与 `BH-28 / R-55` 是两件不同的实物，清单分行列示，不按袋号去重。
+- 袋标有版本：现场误贴过 `R-56`，重打后 `R-55` 为当前版；历史版本保留但不可受理。
+- 清单按 `request_key` 幂等，保存出单时的来源孔、岩样记录 ID 和袋标快照。
+  下载中断后用同一个 `request_key` 重试，取回同一张清单，不会把同号异孔并进来。
+  下载接口只导出已生成的清单：`GET /api/handover/manifests/{manifest_no}/export`。
+- 受理以交付件为唯一键：`POST /api/handover/acceptances`。一个交付件只受理一次；
+  两张清单同时到达时第二张返回 `already_accepted`，不会重复开试验。
+- 受理时会核对：交付件是否仍对应原岩样记录、扫描袋标属于哪个来源孔和版本、
+  是否已有按旧袋标录入的试验（有则把原试验挂上并要求复核，不重复建试验）。
+- 受理记录保存清单号、扫描袋标、受理袋标版本和当时快照；
+  `GET /api/handover/acceptances/{id}` 与 `GET /api/handover/deliveries/{id}/trace`
+  可原样回查当时依据的清单和标签。
+
 ## 业务模块
 
 | 模块 | 目录 | 业务对象 | 主要字段 |

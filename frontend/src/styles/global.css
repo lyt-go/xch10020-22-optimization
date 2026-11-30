@@ -251,3 +251,54 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* ===== 岩样移交 ===== */
+.muted { color: var(--muted); font-size: 12px; }
+.ok-text { color: #1c6b46; }
+.warn-text { color: #9a5b12; font-weight: 600; }
+.label-chip {
+  display: inline-block;
+  margin: 0 6px 4px 0;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #f3f5f1;
+  font-size: 12px;
+  color: #5d5347;
+}
+.panel {
+  margin-top: 22px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.panel-head h3 { margin: 0; font-size: 16px; }
+.accept-form { display: flex; gap: 6px; align-items: center; min-width: 220px; }
+.accept-form input {
+  font: inherit;
+  width: 100%;
+  min-width: 100px;
+  border: 1px solid #9eafa4;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.trace-grid {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 8px 12px;
+  margin: 12px 0 18px;
+  font-size: 13px;
+}
+.trace-grid dt { color: var(--muted); }
+.trace-grid dd { margin: 0; }
+@media (max-width: 720px) {
+  .trace-grid { grid-template-columns: 1fr; }
+}
